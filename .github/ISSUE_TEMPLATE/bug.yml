@@ -1,0 +1,30 @@
+name: 报告故障
+description: 记录可复现的问题，安全问题请私下报告
+title: "[故障] "
+body:
+  - type: markdown
+    attributes:
+      value: 请不要提交账号、令牌、服务器地址、完整日志、存档或带有用户名的截图。
+  - type: input
+    id: system
+    attributes:
+      label: 启动器版本、Windows 版本与 WebView2 版本
+    validations:
+      required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: 使用方式
+      options: [便携包, 安装包, 从源码运行]
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤和游戏版本、加载器
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期、实际表现和脱敏错误码
+    validations:
+      required: true

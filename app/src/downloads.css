@@ -1,0 +1,39 @@
+.rt-downloads,.rt-check-status{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
+.rt-downloads p,.rt-download-summary p,.rt-check-status p{color:var(--text-secondary);font-size:13px;margin:5px 0;line-height:1.5}
+.rt-download-summary{margin:0 0 12px;padding:12px 16px;background:var(--bg-surface);border-radius:var(--radius);overflow-wrap:anywhere}
+.rt-downloads .rt-download-summary{margin:0}
+.rt-check-status{padding:12px 0}
+.rt-check-status .rt-download-summary{padding:0;margin:0;background:none}
+.rt-task-actions{display:flex;gap:6px;flex-wrap:wrap}
+.rt-task-history{border-top:1px solid var(--border);padding-top:12px}
+.rt-task-history:first-child{border:0;padding-top:0}
+.rt-task-history .rt-task-actions{margin-top:8px}
+.rt-download-summary .row{flex-wrap:wrap}
+.rt-download-summary .grow{min-width:min(100%,150px)}
+.rt-task-history .grow{min-width:0;white-space:normal}
+:is(.rt-download-summary,.rt-downloads,.rt-check-status) progress{accent-color:var(--accent);width:100%;height:8px;margin:6px 0}
+:is(.rt-downloads,.rt-download-summary,.rt-check-status) .row{display:flex;align-items:center;gap:12px}
+:is(.rt-downloads,.rt-download-summary,.rt-check-status) svg{width:17px;height:17px;flex:none;color:var(--text-secondary)}
+:is(.rt-download-summary,.rt-downloads,.rt-check-status) p[role=alert]{color:var(--text-primary)}
+
+button.rt-download-indicator{
+  position:relative;display:inline-grid;place-items:center;flex:none;
+  width:36px;height:36px;min-height:36px;margin-inline:4px 10px;padding:0;
+  border:0;border-radius:var(--radius);color:var(--text-primary);background:transparent
+}
+button.rt-download-indicator:hover:enabled{background:var(--bg-surface);color:var(--text-primary)}
+button.rt-download-indicator:focus-visible{outline:2px solid var(--focus);outline-offset:-1px}
+button.rt-download-indicator svg{grid-area:1/1;pointer-events:none;width:15px;height:15px}
+button.rt-download-indicator .rt-download-ring{
+  width:28px;height:28px;fill:none;stroke:var(--border);stroke-width:2;transform:rotate(-90deg)
+}
+.rt-download-ring circle:last-child{stroke:var(--accent-icon)}
+.rt-download-ring.is-pending{animation:rt-download-spin 1.3s linear infinite}
+.rt-download-ring.is-pending circle:last-child{stroke-dasharray:24 76}
+@keyframes rt-download-spin{to{transform:rotate(270deg)}}
+.still .rt-download-ring.is-pending{animation:none}
+.still .rt-download-ring.is-pending circle:last-child{stroke-dasharray:3 2}
+@media(prefers-reduced-motion:reduce){
+  .rt-download-ring.is-pending{animation:none}
+  .rt-download-ring.is-pending circle:last-child{stroke-dasharray:3 2}
+}

@@ -1,0 +1,21 @@
+.rt-profile-version{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.rt-profile-version span{font-size:13px;color:var(--text-secondary)}
+.rt-profile-version output{overflow-wrap:anywhere;color:var(--text-primary);font-weight:600;user-select:text}
+.profile-editor .rt-profile-version{margin:14px 0 20px}
+.rt-external{overflow-wrap:anywhere}
+.rt-external p,.rt-external-list .sub{font-size:13px;line-height:1.65;color:var(--text-secondary)}
+.rt-external .empty{text-align:center;margin:48px auto;color:var(--text-secondary)}
+.rt-external .empty h3{margin:12px}
+.rt-external-list{list-style:none;padding:0;margin:12px 0}
+.rt-external-list summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border-radius:var(--radius);cursor:pointer}
+.rt-external-list summary:hover{background:var(--bg-surface)}
+.rt-external-list summary>div{flex:1;min-width:0}
+.rt-external-list summary>span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
+.rt-external-list summary>span.warn svg{color:var(--accent-icon)}
+.rt-external-list details[open]{background:var(--bg-sidebar);border-radius:var(--radius);padding-bottom:8px}
+.rt-external-list details[open]>summary{background:var(--selection);color:var(--text-primary)}
+.rt-external-list details[open] .chevron{transform:rotate(180deg)}
+.rt-external-list dl{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:4px 16px;margin:4px 0}
+.rt-external-list dt{color:var(--text-secondary)}
+.rt-external-list dd{margin:0}
+.rt-external-action{margin:8px 16px}

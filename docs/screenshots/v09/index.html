@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>RedTick Launcher｜V0.9 界面对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw;max-width:2280px;background:#1c1c1c;color:#f2f2f2;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif}header,.options,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:22px;font-weight:600;margin:0}button{background:#303030;font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #4a4a4a;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#4a3030;color:#ff9999;border-color:#d56060}button:hover{background:#383838}button:focus-visible{outline:2px solid white}nav{margin:22px 0 12px}main{display:flex;gap:16px;justify-content:center}figure{min-width:0;margin:0;max-width:1120px}figcaption,p,footer{color:#c8c8c8}img{width:100%;display:block;margin:6px 0 16px}footer{font-size:13px}a{color:#ff9999} @media(max-width:1050px){main{display:block}}
+</style>
+<header><h1>RedTick Launcher　V0.9 界面对照</h1><div class="options" aria-label="对照方式"></div></header>
+<nav aria-label="页面"></nav>
+<p id="note" aria-live="polite"></p>
+<main><figure><figcaption>修改前　0.8.0-alpha.1</figcaption><a><img></a></figure><figure><figcaption>修改后　0.9.0-rc.1</figcaption><a><img></a></figure></main>
+<footer>1120 × 720　100%　Windows Edge　模拟实例与服务数据　分发版默认角色。点击图片查看原图。<a href="../../UI_AUDIT_V09.md">查看审查记录</a></footer>
+<script>
+const pages=[["fresh","首次启动","空目录只呈现一个下载主操作，说明安装后如何开始游玩。"],["manager","资源管理","空模组列表隐藏无效的筛选、排序和更新检查，保留导入、历史和刷新。"],["identity","正版账号","未开放授权时显示原因及账号说明，避免尝试无效登录。"],["wardrobe","皮肤库","明确本地导入，缩短预览提示，强调当前分类和使用状态。"],["about","关于与帮助","分开版本、非官方声明、帮助、反馈、许可和诊断。"],["profile","实例与快捷游玩","保留三栏和固定启动区，核对实例版本行与身份选中态。"],["mods","模组搜索","核对安装目标、搜索框和筛选区域。截图为空结果样本。"],["tasks","下载任务","核对任务抽屉与窗口边缘、滚动条及任务分组。"]]
+const figures=[...document.querySelectorAll('figure')]
+function group(target,names,change){
+  const container=document.querySelector(target)
+  names.forEach((label,i)=>{
+    const button=document.createElement('button')
+    button.textContent=label
+    button.onclick=()=>{
+      for(const el of container.children)el.setAttribute('aria-pressed',String(el===button))
+      change(i)
+    }
+    container.append(button)
+  })
+  container.firstElementChild.click()
+}
+group('nav',pages.map(p=>p[1]),i=>{
+  const [name,title,note]=pages[i]
+  document.querySelector('#note').textContent=note
+  figures.forEach((fig,j)=>{
+    const img=fig.querySelector('img')
+    img.alt=title+(j?'修改后':'修改前')
+    img.src=name+(j?'-after.png':'-before.png')
+    fig.querySelector('a').href=img.src
+  })
+})
+group('.options',['并排','修改前','修改后'],mode=>figures.forEach((fig,i)=>fig.hidden=mode>0&&mode!==i+1))
+</script>
+</html>

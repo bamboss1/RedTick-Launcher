@@ -1,0 +1,5 @@
+.prefs .java-manager .java-item{border-top:1px solid var(--bg-surface);padding-block:10px;gap:10px}
+.prefs .java-manager .java-item p{margin:3px 0 0}
+.prefs .java-manager .java-item small{margin-left:5px}
+.prefs .java-manager p{line-height:1.55}
+.prefs .java-manager [role=status]{margin:10px 0}

@@ -1,0 +1,111 @@
+name: Windows x64
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      draft_tag:
+        description: '创建草稿仅限已选的版本标签。再次输入同名标签确认，留空时仅构建。'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 70
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install MSVC Rust toolchain
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE) { throw 'Toolchain install failed' }
+          rustup default stable-x86_64-pc-windows-msvc
+      - name: Check versions, lint, test and package
+        run: |
+          $env:REDTICK_JAVAC = Join-Path $env:JAVA_HOME 'bin\javac.exe'
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { '' }
+          ./scripts/release.ps1 -Tag $tag
+          if ((Get-Content -Raw app/package.json | ConvertFrom-Json).version -match '^0\.[56]\.0-alpha\.') {
+            "RTL_PORTABLE_ONLY=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          }
+      - name: Offline browser and updater checks
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          ./scripts/test-update.ps1
+          Set-Location -LiteralPath app
+          node tests/layout.mjs --smoke --portable
+          node tests/layout.mjs --smoke --details --portable
+          node tests/layout.mjs --smoke --controls --portable
+          node tests/layout.mjs --recovery --portable
+          node tests/layout.mjs --downloads --portable
+          foreach ($scenario in 'resources','updates','history','skins','play','schematics','stats','journeys','polish') {
+            node tests/layout.mjs "--$scenario" --smoke --portable
+          }
+      - name: Install and uninstall in disposable runner
+        if: env.RTL_PORTABLE_ONLY != 'true'
+        env:
+          REDTICK_RUNNER: ${{ runner.environment }}
+        run: ./scripts/test-installer-ci.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: Windows-x64
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          include-hidden-files: true
+          path: |
+            .tools/releases/v*/RedTick-v*-Windows-x64-Portable.zip
+            .tools/releases/v*/RedTick-v*-Windows-x64-Setup.exe
+            .tools/releases/v*/SHA256SUMS.txt
+
+  draft:
+    if: github.event_name == 'workflow_dispatch' && !startsWith(github.ref_name, 'v0.5.0-alpha.') && !startsWith(github.ref_name, 'v0.6.0-alpha.') && github.ref_type == 'tag' && inputs.draft_tag == github.ref_name
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: Windows-x64
+          path: drop
+      - name: Create an unpublished draft only
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIRM_TAG: ${{ inputs.draft_tag }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cne $env:CONFIRM_TAG -or $tag -cnotmatch '^v\d+\.\d+\.\d+(-(alpha|beta|rc)\.\d+)?\z') {throw 'Invalid release tag'}
+          $manifest = @(Get-ChildItem -LiteralPath drop -Recurse -File -Filter SHA256SUMS.txt)
+          if ($manifest.Count -ne 1) {throw 'Missing or ambiguous build'}
+          Set-Location -LiteralPath $manifest[0].DirectoryName
+          $sums = Get-Content -LiteralPath SHA256SUMS.txt
+          $files = @("RedTick-$tag-Windows-x64-Portable.zip", "RedTick-$tag-Windows-x64-Setup.exe")
+          foreach ($file in $files) {
+            if ($sums -cnotcontains ((Get-FileHash -LiteralPath $file).Hash + '  ' + $file)) {throw 'Digest mismatch'}
+          }
+          $opts = @('--draft','--verify-tag','--generate-notes','--repo',$env:GITHUB_REPOSITORY)
+          if ($tag.Contains('-')) { $opts += '--prerelease' }
+          gh release create $tag @opts @files SHA256SUMS.txt

@@ -1,0 +1,9 @@
+.schematics>p,.schematics>h2,.schematics>.rb-search{margin-block:10px}
+.schematics h2,.schematics .block-count{overflow-wrap:anywhere}
+.schematics .schematic-actions{padding-block:10px 18px;gap:8px}
+.schematics .schematic-actions .target-select{flex:1 1 200px;min-width:0}
+.schematics .schematic-actions select{max-width:100%;width:100%;min-width:0}
+.schematics .block-count{min-height:36px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums;user-select:text}
+.schematics .square[aria-pressed=true]{color:var(--accent-text);background:transparent}
+.schematics [role=status]{user-select:text}
+.schematics .rb-item .ellipsis{white-space:nowrap}

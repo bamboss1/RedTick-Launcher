@@ -1,0 +1,22 @@
+.sidebar .resource-manager{margin-bottom:4px}
+.sidebar .saved-entry,.sidebar .saved-entry svg,.sidebar .resource-manager{color:var(--accent-text);font-weight:600}
+.sidebar .resource-manager[aria-current=page]{background:var(--accent-soft);color:var(--accent-text)}
+.sidebar .resource-manager svg,.rb .saved-star,.rb .saved-star[aria-pressed=true]{color:var(--accent-text)}
+.sidebar:has(.resource-manager) .side-link{min-height:36px}
+.sidebar:has(.resource-manager) .source-group+.source-group{margin-top:5px;padding-top:6px}
+.sidebar:has(.resource-manager) .side-link[aria-current=page],.resource-actions .management-tabs button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text)}
+.resource-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.resource-actions .management-tabs{margin:0 auto 0 0;display:flex;flex-wrap:wrap;gap:4px}
+.resource-actions .management-tabs button{padding-inline:12px;min-width:auto}
+.rb .saved-title{justify-content:flex-start;max-width:100%;font-weight:600;flex-basis:220px}
+.rb .rb-result{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--subtle-line,#ffffff0c)}
+.rb .rb-result .rb-item{min-width:0;flex:1 1 auto}
+.rb .rb-result .square,.rb .rb-heading .square{flex:none}
+.rb .rb-result .square svg{width:16px}
+.rb .rb-inline .rb-recommended{color:var(--accent-text)}
+@media(max-height:670px){
+ .sidebar:has(.resource-manager){gap:2px;padding-block:10px}
+ .sidebar:has(.resource-manager) .source-group+.source-group{margin-top:2px;padding-top:3px}
+ .sidebar:has(.resource-manager) .side-link{min-height:33px}
+ .sidebar:has(.resource-manager) .source-group{gap:2px}
+}

@@ -1,0 +1,30 @@
+.prefs :is(.setting-row,.reset-line,.content>.row,.video-action,.worlds,.rb-installed-tools,details>.row)>button:not(.switch):not([aria-pressed]),
+.prefs .worlds>.row>.row>button,.prefs .worlds .instance>button{
+  padding:0 13px;min-height:var(--control);font-size:14px;gap:7px;
+  background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border);box-shadow:none
+}
+.prefs :is(.setting-row,.reset-line,.content>.row,.video-action,.worlds,.rb-installed-tools,details>.row)>button:not(.switch):not([aria-pressed]):enabled:hover,
+.prefs .worlds>.row>.row>button:enabled:hover,.prefs .worlds .instance>button:enabled:hover{background:var(--border)}
+.prefs :is(.setting-row,.reset-line,.content>.row,details>.row)>button:only-of-type:not(.switch){min-width:136px}
+.prefs :is(.data-tabs,.management-tabs,.modes) button[aria-pressed=true]{
+  background:var(--selection);color:var(--text-primary);border-color:transparent;box-shadow:none
+}
+.prefs :is(.data-tabs,.management-tabs,.modes) button[aria-pressed=true] svg{color:inherit}
+.prefs .management-tabs[role=group] button{min-height:var(--control)}
+.prefs .video-settings .grow p{margin:4px 0 0;line-height:1.55}
+.video-settings{margin-top:18px;overflow-wrap:anywhere}
+.video-settings p{margin:9px 0 14px}
+.video-settings .modes{display:grid;grid-template-columns:repeat(4,1fr)}
+.video-settings .modes button{padding:0 8px;min-height:var(--control)}
+.video-settings .video-options{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--radius);padding:12px 17px;gap:12px 24px}
+.video-options>div,.video-options dd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.video-options dt,.video-options dd span{font-size:13px}
+.video-options dd>span{white-space:nowrap}
+.video-options dd svg{width:14px}
+.video-settings .video-action{margin:17px 0 12px;flex-wrap:wrap}
+.video-action button:last-child{margin-left:auto}
+.video-settings>small{line-height:1.6}
+@media(max-width:970px){
+  .video-settings .video-options{grid-template-columns:1fr}
+  .video-settings .modes{grid-template-columns:repeat(2,1fr)}
+}

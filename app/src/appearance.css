@@ -1,0 +1,38 @@
+/* Palette and semantic controls share the same geometry in both themes. */
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg-shell:#e9ebef;--bg-sidebar:#f4f5f7;--bg-main:#ffffff;--bg-surface:#f2f3f6;--border:#d5d8de;
+  --text-primary:#20232b;--text-secondary:#525967;--selection:#e4e7ec;--selection-hover:#dce0e6;
+  --accent:#bf3037;--accent-hover:#ac2831;--accent-down:#94202a;--accent-text:#ac222f;--accent-icon:#be3039;
+  --bg-selected:#fff4f4;--accent-soft:#fbe4e5;--danger-text:#992f0c;--focus:#bc2c34;--choice:#424955;--scroll:#9096a0;
+  --warning:#884700;--success:#167047;--selected-label:#454b57;--subtle-line:#e6e8ec;
+  --memory-used:#9da6b3;--memory-free:#dae0e8;--hover-line:#a9b0bb
+}
+:root[data-theme=light] .setting-row{border-bottom-color:var(--subtle-line)}
+:root[data-theme=light] .switch:not([aria-checked=true]) i{background:#fff}
+:root[data-theme=light] .switch[aria-checked=true]{background:var(--accent)}
+:root[data-theme=light] .switch[aria-checked=true] i{background:#fff}
+:root[data-theme=light] .switch:not([aria-checked=true]){background:#a5aab3}
+:root[data-theme=light] :is(dialog,.flyout){box-shadow:0 10px 30px #2731471a}
+.language-choice,.theme-choice{width:184px;flex:none}
+.theme-choice{display:flex;gap:3px;background:var(--bg-sidebar);border-radius:var(--radius);padding:3px}
+.theme-choice button{min-height:32px;border:0;background:none;flex:1;padding-inline:6px;color:var(--text-secondary);border-radius:calc(var(--radius) - 2px)}
+.theme-choice button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text);font-weight:var(--semibold)}
+.theme-choice svg{width:16px;height:16px}
+:lang(en) .rail button{font-size:12px;width:62px;padding-inline:2px}
+:lang(en) .side-link{font-size:13px;gap:9px;padding-inline:10px}
+:lang(en) .sidebar .side-link{white-space:normal;text-align:left;line-height:1.25}
+:lang(en) .target-select{max-width:55%}
+:lang(en) .rt-versions-filter .tabs button{padding-inline:9px}
+:lang(en) .rt-install .row,:lang(en) .rb-inline.rb-tools,:lang(en) .prefs .actions{flex-wrap:wrap}
+:lang(en) .rt-install-search{min-width:150px}
+:lang(en) .prefs .setting-row>.grow{overflow-wrap:anywhere}
+:lang(en) .prefs .video-settings .modes button{white-space:normal;line-height:1.15}
+:lang(en) .management-tabs button{font-size:13px;padding-inline:9px}
+:lang(en) .rt-version-action{white-space:nowrap}
+:lang(en) .segments button{padding-inline:8px;font-size:13px}
+:lang(en) .account-limit h3{font-size:15px}
+:lang(en) .role .actions{flex-wrap:wrap}
+:lang(en) .app button{overflow-wrap:anywhere}
+
+:lang(en) .rb .rb-tools select{width:174px}

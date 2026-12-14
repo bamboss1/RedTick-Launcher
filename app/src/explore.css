@@ -1,0 +1,18 @@
+.ex .row{flex-wrap:wrap;gap:var(--space-s)}
+.ex .rt-install-loaders{gap:4px}
+.ex .rt-install-loaders button{padding:0 10px}
+.ex .rt-install-loaders button[aria-pressed=true]{color:var(--accent-icon)}
+.ex form{margin:var(--space-m) 0 0}
+.ex form input{min-width:160px;flex:1}
+.ex .ex-source{margin-top:var(--space-m);border-top:1px solid var(--border);padding:var(--space-m) 0 0}
+.ex-source h3{padding:6px 0}
+.ex .ex-entry{margin:4px 0 10px}
+.ex .ex-entry>button:first-child{display:flex;justify-content:space-between;width:100%;height:auto;min-height:var(--control);gap:12px;text-align:left;white-space:normal}
+.ex-entry b{font-weight:600}
+.ex .ex-entry>p{margin:2px 12px 8px;white-space:pre-wrap}
+.ex .ex-entry>button:not([aria-expanded=true])+p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .ex-build{border-left:2px solid var(--border);padding:2px 12px;margin:12px 0}
+.ex summary{cursor:pointer;color:var(--text-secondary);margin:4px 0}
+.ex summary:hover{color:var(--text-primary)}
+.ex-feedback:not(:empty),.ex code{display:block;background:var(--bg-surface);border-radius:var(--radius);padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.ex-feedback:not(:empty){position:sticky;top:0;z-index:1}

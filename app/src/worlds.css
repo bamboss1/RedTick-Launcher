@@ -1,0 +1,28 @@
+.worlds>.row:first-child{flex-wrap:wrap;justify-content:space-between}
+.worlds .world-actions,.worlds .map-zip>.row{flex-wrap:wrap}
+.worlds .map-zip{display:contents}
+.worlds .map-zip>p{flex-basis:100%;margin:0;overflow-wrap:anywhere}
+.worlds .modes{margin-top:0;gap:4px}
+.worlds .modes button{flex:0 1 auto;padding-inline:13px}
+.worlds .empty>svg{color:var(--muted);width:32px;height:32px}
+.worlds .instance small{color:var(--muted);margin-top:4px}
+.worlds .ok span,.world-confirm{overflow-wrap:anywhere}
+.world-confirm dl{padding:16px;background:var(--bg);border-radius:var(--radius);grid-template-columns:66px 1fr}
+.world-confirm .actions{justify-content:flex-end}
+.worlds .backup-summary{display:grid;gap:8px;padding-block:12px}
+.worlds .backup-summary select{flex:1 1 180px;min-width:0;margin:0}
+.worlds .backup-tools{gap:6px;flex-wrap:wrap}
+.worlds .backup-entry{padding:16px 0;overflow-wrap:anywhere}
+.worlds .backup-entry+.backup-entry{border-top:1px solid var(--border)}
+.worlds .backup-entry p{margin:6px 0}
+.worlds .backup-entry .backup-note{color:var(--text);white-space:pre-wrap;user-select:text}
+.worlds .backup-entry small,.worlds .backup-summary small,.backup-form small{color:var(--muted);line-height:1.6}
+.worlds .backup-entry .backup-tools{margin-top:10px}
+.worlds .backup-entry .backup-tools small{min-width:70px}
+.worlds .backup-entry small.warn{color:var(--warning,#f4c48c)}
+.worlds .backup-entry small.ok{color:var(--success,#91dcb0)}
+.worlds .backup-entry button{min-height:32px;padding-inline:10px}
+.backup-form{min-width:0;overflow-wrap:anywhere}
+.backup-form input:not([type=checkbox]),.backup-form select{width:100%}
+.backup-form .checkline{display:flex;flex-direction:row;align-items:center;gap:10px}
+.backup-form .checkline input{margin:0;flex:none}

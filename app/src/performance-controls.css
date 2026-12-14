@@ -1,0 +1,33 @@
+.memory-control,.game-window-control,.profile-mode{padding:14px 0;border-bottom:1px solid var(--bg-surface)}
+.memory-control{font-variant-numeric:tabular-nums}
+.memory-control label[for],.game-window-control>span,.profile-mode>span{font-size:14px;font-weight:600;color:var(--text-primary)}
+.memory-control output{color:var(--text-secondary)}
+.memory-control .checkline input{accent-color:var(--choice)}
+.memory-control input[type=range]{
+  width:100%;height:24px;display:block;margin:6px 0 0;padding:0;border:0;
+  accent-color:var(--accent-icon);background:transparent;cursor:pointer;touch-action:pan-y
+}
+.memory-control input[type=range]:disabled{cursor:not-allowed}
+.memory-control input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.memory-control .unmeasured::-webkit-slider-thumb{opacity:0}
+.memory-scale,.memory-labels{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;color:var(--text-secondary);font-size:12px}
+.memory-meter{display:flex;height:8px;margin:14px 0 8px;border-radius:var(--radius);overflow:hidden}
+.memory-meter span{flex-basis:0}
+.memory-labels{flex-wrap:wrap}
+.memory-labels span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.memory-labels i{width:8px;height:8px;border-radius:var(--radius)}
+.memory-control .used{background:var(--memory-used,#aaa)}
+.memory-control .heap{background:var(--accent-icon)}
+.memory-control .remaining{background:var(--memory-free,#626262)}
+.memory-control small,.profile-inherit{display:block;line-height:1.55;margin-top:6px}
+.game-window-control,.profile-mode{display:flex;align-items:center;flex-direction:row;justify-content:space-between;gap:12px}
+.game-window-control select,.profile-mode select{min-width:145px;max-width:62%}
+.profile-editor{width:min(510px,90vw);max-height:calc(100vh - 30px);padding:18px 22px}
+.profile-editor form>label,.profile-editor fieldset,.profile-editor form .rt-profile-version{margin:10px 0}
+.profile-editor :is(.memory-control,.profile-mode,.game-window-control){padding-block:9px}
+.profile-editor .actions.end{margin-top:10px}
+.profile-editor fieldset:disabled{opacity:1}
+.profile-editor fieldset:disabled :is(select,input){opacity:.6;cursor:not-allowed}
+.profile-editor fieldset .game-window-control{border:0}
+
+@media(max-height:720px){.profile-editor :is(.memory-control,.profile-mode,.game-window-control){padding-block:4px}.profile-editor form>label,.profile-editor fieldset,.profile-editor form .rt-profile-version{margin:6px 0}.profile-editor{padding-block:12px}}

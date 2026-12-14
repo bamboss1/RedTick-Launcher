@@ -1,0 +1,36 @@
+[package]
+name = "redtick-launcher"
+version = "0.9.1-alpha.1"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+png = "0.18"
+time = { version = "0.3", features = ["parsing"] }
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+sha2 = "0.11"
+sha1 = "0.11"
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+windows-sys = { version = "0.61", features = ["Win32_Networking_WinHttp", "Win32_Globalization", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+url = "2"
+getrandom = "0.4"
+base64 = "0.23"
+flate2 = "1"
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+windows-core = "0.62"
+webview2-com = "0.39"
+
+[profile.release]
+opt-level = "s"
+strip = "symbols"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
